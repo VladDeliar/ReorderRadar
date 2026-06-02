@@ -1,0 +1,9 @@
+[tool.pytest.ini_options]
+# Дозволяє тестам імпортувати пакет `app` без встановлення проєкту.
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"

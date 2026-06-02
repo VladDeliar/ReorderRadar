@@ -1,0 +1,14 @@
+# Реєстр дистриб'юторів (tenant'ів). Скопіюй у tenants.yaml і заповни реальними даними.
+# Кожен tenant = окрема Google-таблиця, розшарена на email сервісного акаунта.
+tenants:
+  - tenant_id: demo
+    name: "Demo Distributor"
+    spreadsheet_id: "1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_demo"
+    owner_chat_id: 100000001
+    timezone: "Europe/Kyiv"
+
+  # - tenant_id: acme
+  #   name: "ACME Water Supply"
+  #   spreadsheet_id: "1ZyXwVuTsRqPoNmLkJiHgFeDcBa9876543210_acme"
+  #   owner_chat_id: 100000002
+  #   timezone: "Europe/Warsaw"

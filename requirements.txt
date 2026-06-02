@@ -1,0 +1,18 @@
+aiogram==3.13.1
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+openai==1.51.0
+gspread==6.1.2
+google-auth==2.34.0
+pydantic==2.9.2
+pydantic-settings==2.5.2
+PyYAML==6.0.2
+APScheduler==3.10.4
+tzdata==2024.1
+
+# Postgres-адаптер (альтернатива Sheets; обирається в app/container.py)
+SQLAlchemy==2.0.35
+psycopg[binary]==3.2.3
+
+# dev / test
+pytest==8.3.3

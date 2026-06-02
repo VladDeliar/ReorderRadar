@@ -216,3 +216,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- ReorderRadar secrets (НІКОЛИ не комітити) ---
+credentials/
+credentials.json
+*-service-account.json
+tenants.yaml
