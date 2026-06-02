@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReorderRadar — дашборд</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📡</span>
+      <h1>ReorderRadar</h1>
+    </div>
+    <div class="pickers">
+      <label class="tenant-picker">
+        Дистриб'ютор
+        <select id="tenant"></select>
+      </label>
+      <label class="tenant-picker">
+        Менеджер
+        <select id="manager"></select>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpis" id="kpis" aria-label="Денна аналітика">
+      <article class="kpi"><span class="kpi-label">Контактів</span><span class="kpi-value" id="kpi-contacts">—</span></article>
+      <article class="kpi"><span class="kpi-label">Відновлено</span><span class="kpi-value good" id="kpi-reordered">—</span></article>
+      <article class="kpi"><span class="kpi-label">Відмов</span><span class="kpi-value bad" id="kpi-declined">—</span></article>
+      <article class="kpi"><span class="kpi-label">Конверсія</span><span class="kpi-value" id="kpi-conversion">—</span></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Прострочені клієнти <span class="muted" id="overdue-day"></span></h2>
+        <span class="badge" id="overdue-count">0</span>
+      </div>
+      <div class="table-wrap">
+        <table id="overdue-table">
+          <thead>
+            <tr>
+              <th>Клієнт</th>
+              <th>Телефон</th>
+              <th>Менеджер</th>
+              <th class="num">Днів з замовлення</th>
+              <th class="num">Прострочено, дн.</th>
+              <th class="num">Цикл, дн.</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="overdue-body"></tbody>
+        </table>
+        <p class="empty" id="overdue-empty" hidden>Немає прострочених клієнтів 🎉</p>
+        <p class="empty error" id="overdue-error" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Панель скрипта дзвінка -->
+  <div class="drawer-backdrop" id="script-backdrop" hidden></div>
+  <aside class="drawer" id="script-drawer" hidden aria-label="Скрипт дзвінка">
+    <div class="drawer-head">
+      <h3>Скрипт дзвінка</h3>
+      <button class="icon-btn" id="script-close" aria-label="Закрити">✕</button>
+    </div>
+    <p class="muted" id="script-customer"></p>
+    <div class="script-body" id="script-body"></div>
+  </aside>
+
+  <!-- Картка клієнта -->
+  <div class="drawer-backdrop" id="customer-backdrop" hidden></div>
+  <aside class="drawer drawer-wide" id="customer-drawer" hidden aria-label="Картка клієнта">
+    <div class="drawer-head">
+      <h3 id="customer-title">Картка клієнта</h3>
+      <button class="icon-btn" id="customer-close" aria-label="Закрити">✕</button>
+    </div>
+    <div class="customer-body" id="customer-body"></div>
+  </aside>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
