@@ -1,0 +1,61 @@
+# Три сервіси з одного образу. За замовчуванням (USE_WEBHOOK=false):
+#   - bot       : long polling (отримує апдейти)
+#   - api       : health + REST під дашборд (webhook вимкнено -> конфлікту з polling немає)
+#   - scheduler : ранкова розсилка та вечірнє summary
+#
+# Для prod-режиму webhook: у .env постав USE_WEBHOOK=true + WEBHOOK_BASE_URL,
+# і ВИМКНИ сервіс bot (webhook та polling одночасно несумісні).
+
+x-common: &common
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+  env_file: .env
+  # Усередині docker-мережі БД доступна за іменем сервісу `db`, а не localhost.
+  # Це перекриває DATABASE_URL із .env (там localhost — для запуску з хоста).
+  environment:
+    DATABASE_URL: postgresql+psycopg://reorder:reorder@db:5432/reorderradar
+  depends_on:
+    db:
+      condition: service_healthy
+  restart: unless-stopped
+  volumes:
+    - ./credentials:/app/credentials:ro
+    - ./tenants.yaml:/app/tenants.yaml:ro
+
+services:
+  bot:
+    <<: *common
+    command: python -m app.bot.main
+
+  api:
+    <<: *common
+    command: uvicorn app.api.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+
+  scheduler:
+    <<: *common
+    command: python -m app.scheduler.runner
+
+  # Потрібен лише для STORAGE_BACKEND=postgres. Для docker постав у .env:
+  #   DATABASE_URL=postgresql+psycopg://reorder:reorder@db:5432/reorderradar
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: reorder
+      POSTGRES_PASSWORD: reorder
+      POSTGRES_DB: reorderradar
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reorder -d reorderradar"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  pgdata:
